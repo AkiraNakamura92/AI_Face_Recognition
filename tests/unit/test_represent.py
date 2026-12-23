@@ -182,7 +182,13 @@ def test_batched_represent_for_list_input(model_name):
 
         assert len(single_embedding_objs) == len(batched_embedding_objs[idx])
 
-        for alpha, beta in zip(single_embedding_objs, batched_embedding_objs[idx]):
+        # opencv may return the faces in a different order in each call, so pair them by location
+        single_sorted = sorted(single_embedding_objs, key=lambda obj: obj["facial_area"]["x"])
+        batched_sorted = sorted(
+            batched_embedding_objs[idx], key=lambda obj: obj["facial_area"]["x"]
+        )
+
+        for alpha, beta in zip(single_sorted, batched_sorted):
             assert isinstance(alpha, dict)
             assert isinstance(beta, dict)
             assert np.allclose(

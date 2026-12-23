@@ -471,7 +471,8 @@ def find_distance(
         distance = find_euclidean_distance(normalized_alpha, normalized_beta)
     else:
         raise ValueError("Invalid distance_metric passed - ", distance_metric)
-    return np.round(distance, 6)
+    rounded: Union[np.float64, NDArray[Any]] = np.round(distance, 6)
+    return rounded
 
 
 def find_threshold(model_name: str, distance_metric: str) -> float:
